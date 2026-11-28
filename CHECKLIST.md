@@ -1,4 +1,4 @@
-# Masa Marciana · Seguimiento / Progress
+# Pizzatita Buena Masa · Seguimiento / Progress
 
 ## 1 · Base y datos / Foundation and data
 - [ ] Repositorio independiente, documentación ES/EN, GitHub y CI.
@@ -25,4 +25,5 @@
 - [ ] Tipos y compilación, pruebas de API, compra y persistencia.
 - [ ] Flujos bilingües, navegación y tamaños 375, 768 y 1440 px.
 - [ ] Historial por etapas y referencias comprobadas en GitHub.
+
 

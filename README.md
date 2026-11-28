@@ -1,4 +1,4 @@
-# Masa Marciana
+# Pizzatita Buena Masa
 
 [English](README.en.md) · [Seguimiento](CHECKLIST.md)
 
@@ -32,4 +32,5 @@ Next.js App Router y TypeScript comparten la interfaz y la API. Tailwind y CSS c
 | GET / POST | /api/reviews | Consultar aprobadas y enviar a moderación |
 
 El horno, los tiempos de preparación, el chat, el pago y el seguimiento representan operaciones simuladas para la demo. Los comercios y reseñas del seed son ficticios.
+
 
