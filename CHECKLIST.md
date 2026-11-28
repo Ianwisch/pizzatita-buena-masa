@@ -2,7 +2,7 @@
 
 ## 1 · Base y datos / Foundation and data
 - [x] Repositorio independiente, documentación ES/EN y configuración de CI.
-- [ ] Publicar el repositorio y comprobar CI en GitHub.
+- [x] Repositorio público y [CI verificado en GitHub](https://github.com/Ianwisch/pizzatita-buena-masa/actions/runs/46096957139).
 - [x] Next.js, TypeScript, Tailwind, Framer Motion, Lucide, Zod, Prisma y SQLite.
 - [x] Modelos MenuItem, Promo, Store, Review, Order y Ticket, migración y seed.
 - [x] 12 pizzas, 5 acompañamientos, 6 bebidas, 4 o más postres y salsas, reseñas, ofertas y locales.
