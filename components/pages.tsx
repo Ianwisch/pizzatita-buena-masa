@@ -1,7 +1,7 @@
 'use client';
-import {useEffect,useState,type FormEvent} from 'react';
+import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
-import {motion,useMotionValue,useSpring} from 'framer-motion';
+import {animate,motion,useInView,useMotionValue,useReducedMotion,useSpring} from 'framer-motion';
 import {ArrowRight,Clock3,Flame,Gift,MapPin,Pizza,Plus,Salad,Sparkles,Star,Wine} from 'lucide-react';
 import {bundles,categories,options,promos,reviewSeed,reviewTags,stores,tags,local,type I18n,type Item} from '@/lib/catalog';
 import {unit,type Line} from '@/lib/commerce';
@@ -29,6 +29,18 @@ function ItemModal({item,close}:{item:Item;close:()=>void}){
   {item.category==='drink'&&<><Options label={t('Tamaño','Size')} entries={options.drink} value={line.drink??'regular'} change={v=>update({...line,drink:v as Line['drink']})}/><Options label={t('Hielo','Ice')} entries={options.ice} value={line.ice??'yes'} change={v=>update({...line,ice:v as Line['ice']})}/></>}
   <Button onClick={()=>{close();add(line);}}>{t('Agregar al carrito','Add to bag')} · {format(unit(line,items)??0)}</Button>
  </div></Modal>;
+}
+function FermentationHours({hours}:{hours:number}){
+ const ref=useRef<HTMLElement>(null);
+ const visible=useInView(ref,{once:true});
+ const reduced=useReducedMotion();
+ const [number,setNumber]=useState(0);
+ useEffect(()=>{
+  if(!visible||reduced)return;
+  const controls=animate(0,hours,{duration:.85,onUpdate:value=>setNumber(Math.round(value))});
+  return ()=>controls.stop();
+ },[visible,reduced,hours]);
+ return <strong ref={ref} aria-label={hours+' h'}>{reduced?hours:number} h</strong>;
 }
 export function Home(){
  const {t,locale,items,apply,explain}=useShop();
@@ -63,7 +75,7 @@ export function Home(){
  <section className="wrap section"><Reveal className="between section-head"><div><span className="eyebrow">{t('DEL HORNO A TU MESA','FROM OUR OVEN TO YOUR TABLE')}</span><h2>{t('Las más pedidas','House favorites')}</h2></div><Link href="/menu">{t('Todo el menú','Full menu')} <ArrowRight size={17}/></Link></Reveal>
   <div className="carousel" tabIndex={0} aria-label={t('Pizzas destacadas','Featured pizzas')}>{['peppe','marga','trufa','huerta'].map(id=>items.find(item=>item.id===id)).filter((item):item is Item=>Boolean(item)).map(item=><ItemCard key={item.id} item={item} featured customize={()=>setSelected(item)}/>)}</div>
  </section>
- <section className="craft section"><div className="wrap"><Reveal><span className="eyebrow">{t('EL SECRETO ESTÁ EN LA MASA','IT STARTS WITH THE DOUGH')}</span><h2>{t('72 horas valen la espera.','72 hours worth waiting for.')}</h2></Reveal><div className="grid three">{[[0,t('Masa viva','Living dough'),t('Alimentamos la masa madre y mezclamos en tandas chicas.','We feed our starter and mix each dough in small batches.')],[24,t('Fermentación lenta','Slow fermentation'),t('Dejamos que el frío desarrolle sabor y una miga ligera.','Cool temperatures build flavor and an airy crumb.')],[72,t('Directo al fuego','Straight to the fire'),t('Estiramos a mano y horneamos sobre piedra caliente.','We stretch by hand and bake directly on hot stone.')]].map(([n,title,detail])=><Reveal className="craft-step" key={n}><strong>{n} h</strong><h3>{title}</h3><p>{detail}</p></Reveal>)}</div></div></section>
+ <section className="craft section"><div className="wrap"><Reveal><span className="eyebrow">{t('EL SECRETO ESTÁ EN LA MASA','IT STARTS WITH THE DOUGH')}</span><h2>{t('72 horas valen la espera.','72 hours worth waiting for.')}</h2></Reveal><div className="grid three">{[[0,t('Masa viva','Living dough'),t('Alimentamos la masa madre y mezclamos en tandas chicas.','We feed our starter and mix each dough in small batches.')],[24,t('Fermentación lenta','Slow fermentation'),t('Dejamos que el frío desarrolle sabor y una miga ligera.','Cool temperatures build flavor and an airy crumb.')],[72,t('Directo al fuego','Straight to the fire'),t('Estiramos a mano y horneamos sobre piedra caliente.','We stretch by hand and bake directly on hot stone.')]].map(([n,title,detail])=><Reveal className="craft-step" key={n}><FermentationHours hours={Number(n)}/><h3>{title}</h3><p>{detail}</p></Reveal>)}</div></div></section>
  <Reviews/>
  {selected&&<ItemModal item={selected} close={()=>setSelected(null)}/>}
  {wheel&&<Modal title={t('Ruleta Pizzatita','Pizzatita prize wheel')} close={()=>setWheel(false)}><div className="wheel-wrap"><span aria-hidden>▼</span><motion.div className="wheel" animate={{rotate:rotation}} transition={{duration:1.3,ease:[.16,1,.3,1]}}><b>15%</b><b>🥤</b><b>🧄</b></motion.div></div><p>{t('Un giro por sesión. Tu premio se aplica al carrito.','One spin per session. Your prize is applied to your bag.')}</p>{prize?<p role="status"><strong>{prize}</strong></p>:<Button disabled={spinning} onClick={spin}>{t('Girar','Spin')}</Button>}{error!=null&&<p role="alert">{explain(error)}</p>}</Modal>}
@@ -119,13 +131,14 @@ export function Deals(){
  const [picks,setPicks]=useState<string[]>([]);
  const [spend,setSpend]=useState(30);
  const [notice,setNotice]=useState('');
+ const [celebration,setCelebration]=useState({code:'',count:0});
  const bundle=bundles.find(b=>b.id===choice);
  const slots=bundle?[...Array<string>(bundle.pizza).fill('pizza'),...Array<string>(bundle.side).fill('side'),...Array<string>(bundle.drink).fill('drink')]:[];
  const step=picks.length;
  return <><Intro badge={t('COMPARTÍ LA MESA','SHARE THE TABLE')} title={t('Promos y combos','Deals & bundles')}>{t('Armá el combo para tu mesa y calculá tus puntos.','Build a bundle for your table and calculate your points.')}</Intro>
  <section className="wrap section"><div className="grid three">{bundles.map(b=><article className="card form stack" key={b.id}><h2>{b.name[locale]}</h2><p>{b.pizza} × {t('pizza','pizza')} · {b.side} × {t('acompañamiento','side')} · {b.drink} × {t('bebida','drink')}</p><Button onClick={()=>{setChoice(b.id);setPicks([]);}}>{t('Armar combo','Build bundle')} · {format(b.price)}</Button></article>)}</div>
  <div className="split section"><div className="card form stack"><Sparkles/><h2>{t('Club de las Porciones','Slice Rewards')}</h2><label>{t('Gasto por pedido','Order spend')} · {format(spend*100)}<input type="range" min={5} max={150} value={spend} onChange={e=>setSpend(+e.target.value)}/></label><p>{spend} {t('puntos · 50 para una soda, 100 para una pizza personal.','points · 50 earns a soda, 100 earns a personal pizza.')}</p><progress max={100} value={spend}/></div>
- <div className="card form stack"><Gift/><h2>{t('Cupones','Coupons')}</h2>{promos.map(p=><div key={p.code} className="between coupon"><b>{p.percent?p.percent+'%':items.find(i=>i.id===p.gift)?.name[locale]}</b><Button className="chip" onClick={async()=>{try{await apply(p.code);try{await navigator.clipboard.writeText(p.code);setNotice(t('Copiado y aplicado: ','Copied and applied: ')+p.code);}catch{setNotice(t('Aplicado: ','Applied: ')+p.code);}}catch(e){setNotice(explain(e));}}}>{p.code}</Button></div>)}<p role="status">{notice}</p></div></div>
+ <div className="card form stack"><Gift/><h2>{t('Cupones','Coupons')}</h2>{promos.map(p=><div key={p.code} className="between coupon">{celebration.code===p.code&&<div key={celebration.count} className="confetti" aria-hidden>{Array.from({length:9},(_,i)=><motion.i key={i} initial={{x:0,y:0,opacity:1}} animate={{x:(i-4)*14,y:-24-(i%4)*13,opacity:0,rotate:90+i*36}} transition={{duration:.62}}/>)}</div>}<b>{p.percent?p.percent+'%':items.find(i=>i.id===p.gift)?.name[locale]}</b><Button className="chip" onClick={async()=>{try{await apply(p.code);setCelebration(old=>({code:p.code,count:old.count+1}));try{await navigator.clipboard.writeText(p.code);setNotice(t('Copiado y aplicado: ','Copied and applied: ')+p.code);}catch{setNotice(t('Aplicado: ','Applied: ')+p.code);}}catch(e){setNotice(explain(e));}}}>{p.code}</Button></div>)}<p role="status">{notice}</p></div></div>
  </section>{bundle&&<Modal title={bundle.name[locale]} close={()=>setChoice('')}><div className="stack"><p>{step}/{slots.length} · {t('Selecciones','Selections')}</p><ul>{picks.map((id,i)=><li key={i}>{items.find(x=>x.id===id)?.name[locale]}</li>)}</ul>{step<slots.length?<><b>{categories[slots[step] as keyof typeof categories][locale]}</b><div className="choices">{items.filter(i=>i.category===slots[step]).map(i=><Button className="chip" key={i.id} onClick={()=>setPicks([...picks,i.id])}>{i.name[locale]}</Button>)}</div></>:<Button onClick={()=>{setChoice('');add({id:bundle.id,quantity:1,picks});}}>{t('Agregar combo','Add bundle')} · {format(bundle.price)}</Button>}{step>0&&<Button className="secondary" onClick={()=>setPicks(picks.slice(0,-1))}>{t('Cambiar última selección','Change last selection')}</Button>}</div></Modal>}</>;
 }
 const sourcing=[{name:local('Tomate San Marzano','San Marzano tomatoes'),text:local('Dulces, de pulpa firme y con poca semilla. Los trituramos a mano.','Sweet, firm-fleshed tomatoes with few seeds. We crush them by hand.')},{name:local('Harina italiana 00','Italian 00 flour'),text:local('La molienda fina nos permite estirar la masa sin perder sus burbujas.','A fine grind lets us stretch the dough while keeping its bubbles.')},{name:local('Mozzarella estacionada','Aged mozzarella'),text:local('Usamos un queso con menos humedad para que se dore sobre la piedra.','Lower-moisture cheese browns beautifully in our stone oven.')}];

@@ -4,6 +4,14 @@
 
 A fictional wood-fired sourdough pizzeria and bilingual portfolio project. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
 
+![Storefront preview](public/preview.webp)
+
+## What clients can explore
+
+- **Pizzerias and restaurants** · A bilingual 28-item catalog, filters, pizza builder, promotions and bag.
+- **Delivery and pickup businesses** · Location coverage by ZIP code, time slots, staged checkout and tracking.
+- **Catering and customer service teams** · Servings calculator, quote requests, searchable FAQs and ticket references.
+
 ## Architecture
 
 Next.js App Router and TypeScript power the storefront and REST API. Tailwind and CSS handle styling, Framer Motion powers transitions, and Lucide provides icons. Prisma stores menu entries, promotions, locations, reviews, orders and support tickets in SQLite. Zod validates input and the server calculates prices.
@@ -13,7 +21,7 @@ Next.js App Router and TypeScript power the storefront and REST API. Tailwind an
 - `lib/` contains catalog, translations, prices and services.
 - `prisma/` contains the schema, migrations and seed.
 
-## Planned setup
+## Local setup
 
 1. Use Node.js 22 and run `npm ci`.
 2. Copy `.env.example` to `.env`. `DATABASE_URL` selects the SQLite file.
@@ -32,3 +40,7 @@ Next.js App Router and TypeScript power the storefront and REST API. Tailwind an
 Oven telemetry, prep times, chat, payment and fulfillment are simulated. Seeded locations and reviews are fictional.
 
 
+
+## Verification
+
+Run `npm run typecheck` and `npm run build`. With the local server running, `npm run test:api` checks routes, pricing, coupons, validation, tracking and review moderation. The demo uses local SQLite and saves language preferences and the guest bag in the browser.

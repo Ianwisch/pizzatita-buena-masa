@@ -1,0 +1,29 @@
+name: Verify storefront
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./ci.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:setup
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Run storefront and API smoke tests
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 20 --retry-all-errors --retry-delay 2 --fail --silent http://127.0.0.1:3000/api/menu >/dev/null
+          APP_URL=http://127.0.0.1:3000 npm run test:api
+
