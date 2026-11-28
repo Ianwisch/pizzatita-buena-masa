@@ -2,9 +2,11 @@
 
 [Español](README.md) · [Progress](CHECKLIST.md)
 
-A fictional wood-fired sourdough pizzeria and bilingual portfolio project. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
+A bilingual online store for a fictional wood-fired sourdough pizzeria. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
 
 ![Storefront preview](public/preview.webp)
+
+[Presentation video](showcase/online-store.mp4) · [Cover](showcase/online-store.png) · [Mobile menu](showcase/mobile-menu.png) · [Desktop menu](showcase/desktop-menu.png)
 
 ## What clients can explore
 

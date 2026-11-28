@@ -2,9 +2,11 @@
 
 [English](README.en.md) · [Seguimiento](CHECKLIST.md)
 
-Pizzería ficticia de masa madre y horno de leña. Proyecto de portfolio para mostrar un ecommerce gastronómico bilingüe, desde el catálogo hasta la entrega.
+Pizzería ficticia de masa madre y horno de leña. Tienda gastronómica bilingüe que muestra el recorrido desde el catálogo hasta la entrega.
 
 ![Vista de la tienda](public/preview.webp)
+
+[Video de presentación](showcase/online-store.mp4) · [Portada](showcase/online-store.png) · [Menú móvil](showcase/mobile-menu.png) · [Menú de escritorio](showcase/desktop-menu.png)
 
 ## Qué muestra a clientes
 
