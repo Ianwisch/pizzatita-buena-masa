@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MenuItem {
+  id       String @id
+  category String
+  name     Json
+  details  Json
+  price    Int
+  tags     Json
+}
+
+model Promo {
+  code       String @id
+  percent    Int    @default(0)
+  gift       String?
+}
+
+model Store {
+  id      String @id
+  name    Json
+  address String
+  zips    Json
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  author    String
+  rating    Int
+  body      Json
+  tag       String
+  approved  Boolean  @default(false)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id        String   @id
+  items     Json
+  mode      String
+  store     String
+  schedule  String
+  contact   Json
+  totals    Json
+  createdAt DateTime @default(now())
+}
+
+model Ticket {
+  id        String   @id
+  kind      String
+  email     String
+  message   String
+  orderId   String?
+  rating    Int?
+  createdAt DateTime @default(now())
+}
+
