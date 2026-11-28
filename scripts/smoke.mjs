@@ -43,4 +43,3 @@ for(const page of ['/','/menu','/build-your-own','/deals','/about','/catering','
 }
 assert.equal((await fetch(base+'/not-a-page')).status,404);
 console.log('Menu, promotions, order pricing, delivery and pickup, tracking, tickets, reviews and routes passed.');
-
