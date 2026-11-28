@@ -1,0 +1,33 @@
+# Masa Marciana
+
+[Español](README.md) · [Progress](CHECKLIST.md)
+
+A fictional wood-fired sourdough pizzeria and bilingual portfolio project. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
+
+## Architecture
+
+Next.js App Router and TypeScript power the storefront and REST API. Tailwind and CSS handle styling, Framer Motion powers transitions, and Lucide provides icons. Prisma stores menu entries, promotions, locations, reviews, orders and support tickets in SQLite. Zod validates input and the server calculates prices.
+
+- `app/` contains page and REST routes.
+- `components/` contains the storefront and cart.
+- `lib/` contains catalog, translations, prices and services.
+- `prisma/` contains the schema, migrations and seed.
+
+## Planned setup
+
+1. Use Node.js 22 and run `npm ci`.
+2. Copy `.env.example` to `.env`. `DATABASE_URL` selects the SQLite file.
+3. Run `npm run db:setup` and `npm run dev`.
+4. Open `http://localhost:3000`.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | /api/menu | Menu and customization options |
+| POST | /api/orders | Validate and save an order |
+| GET | /api/orders/[orderId] | Check order progress |
+| POST | /api/promos/validate | Check a coupon |
+| POST | /api/support/tickets | Save support and catering requests |
+| GET / POST | /api/reviews | List approved reviews and submit for moderation |
+
+Oven telemetry, prep times, chat, payment and fulfillment are simulated. Seeded locations and reviews are fictional.
+
