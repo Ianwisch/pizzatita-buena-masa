@@ -34,13 +34,13 @@ function FermentationHours({hours}:{hours:number}){
  const ref=useRef<HTMLElement>(null);
  const visible=useInView(ref,{once:true});
  const reduced=useReducedMotion();
- const [number,setNumber]=useState(0);
+ const [number,setNumber]=useState(hours);
  useEffect(()=>{
   if(!visible||reduced)return;
   const controls=animate(0,hours,{duration:.85,onUpdate:value=>setNumber(Math.round(value))});
   return ()=>controls.stop();
  },[visible,reduced,hours]);
- return <strong ref={ref} aria-label={hours+' h'}>{reduced?hours:number} h</strong>;
+ return <strong ref={ref} aria-label={hours+' h'}>{number} h</strong>;
 }
 export function Home(){
  const {t,locale,items,apply,explain}=useShop();
