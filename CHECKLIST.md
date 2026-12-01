@@ -33,5 +33,5 @@
 - [x] Apertura con tres escenas, scroll nativo y controles accesibles.
 - [x] Historias de pizzas y fotografía específica, fermentación, laboratorio, cobertura y catering.
 - [x] Reseñas navegables, créditos, privacidad y pie editorial bilingües.
-- [ ] Verificación móvil, escritorio, compra y GitHub.
+- [x] Verificación móvil, escritorio, compra y GitHub.
 

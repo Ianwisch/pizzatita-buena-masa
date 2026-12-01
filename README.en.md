@@ -50,3 +50,7 @@ Run `npm run typecheck` and `npm run build`. With the local server running, `npm
 ## Editorial redesign
 
 The opening moves through dough, oven and table using native desktop scrolling. Pizza stories, fermentation, an interactive lab preview, location coverage, review navigation and catering connect to the existing store. AI-generated photographs illustrate this fictional brand. Reduced motion uses static imagery. Photography and privacy details are on Our Story.
+
+## Live demo
+
+[Open Pizzatita Buena Masa](https://84bfe9ff091382.app.lhr.life). Temporary preview published December 1, 2026. Available while the host computer, server and tunnel remain active. The provider may rotate the address.

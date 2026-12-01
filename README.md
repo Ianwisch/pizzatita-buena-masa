@@ -52,3 +52,7 @@ Ejecutá `npm run typecheck` y `npm run build`. Con el servidor local activo, `n
 ## Rediseño editorial
 
 La portada recorre masa, horno y mesa mediante scroll nativo en escritorio. Incluye historias de tres pizzas, fermentación, vista interactiva del laboratorio, locales con cobertura, reseñas navegables y catering. Las imágenes de la marca ficticia se generaron con IA. El modo de movimiento reducido muestra fotografías estáticas. Créditos y privacidad están en Nosotros.
+
+## Ver la demo
+
+[Abrir Pizzatita Buena Masa](https://84bfe9ff091382.app.lhr.life). Enlace temporal publicado el 1 de diciembre de 2026. Depende de que el servidor y el túnel de esta PC sigan activos y el proveedor puede rotar la dirección.
