@@ -6,7 +6,7 @@ export const lineSchema = z.strictObject({
  id:z.string().max(35), quantity:z.number().int().min(1).max(20),
  size:option(options.size).optional(), crust:option(options.crust).optional(),
  sauce:option(options.sauce).optional(), cheese:option(options.cheese).optional(),
- toppings:z.array(topping).max(6).refine(a=>new Set(a).size===a.length).optional(),
+ toppings:z.array(topping).max(Object.keys(options.topping).length).refine(a=>new Set(a).size===a.length).optional(),
  drink:option(options.drink).optional(), ice:option(options.ice).optional(),
  name:z.string().trim().max(48).optional(),
  picks:z.array(z.string().max(35)).max(10).optional()

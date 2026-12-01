@@ -474,7 +474,7 @@ export const options = {
  crust:{classic:local('Masa madre','Sourdough'),gf:local('Masa sin gluten','Gluten-free crust'),stuffed:local('Borde relleno','Stuffed crust')},
  sauce:{red:local('Tomate San Marzano','San Marzano tomato'),white:local('Alfredo','Alfredo'),pesto:local('Pesto','Basil pesto'),bbq:local('Barbacoa','BBQ')},
  cheese:{mozzarella:local('Mozzarella','Mozzarella'),provolone:local('Provolone','Provolone'),vegan:local('Queso vegano','Vegan cheese'),none:local('Sin queso','No cheese')},
- topping:{pepperoni:local('Pepperoni','Pepperoni'),bacon:local('Panceta','Bacon'),mushrooms:local('Hongos','Mushrooms'),basil:local('Albahaca','Basil'),jalapeno:local('Jalapeño','Jalapeño'),onions:local('Cebolla morada','Red onion')},
+ topping:{pepperoni:local('Pepperoni','Pepperoni'),bacon:local('Panceta','Bacon'),mushrooms:local('Hongos','Mushrooms'),basil:local('Albahaca','Basil'),jalapeno:local('Jalapeño','Jalapeño'),onions:local('Cebolla morada','Red onion'),olives:local('Aceitunas negras','Black olives'),tomatoes:local('Tomates cherry','Cherry tomatoes'),peppers:local('Morrón asado','Roasted bell pepper'),pineapple:local('Ananá grillado','Grilled pineapple'),prosciutto:local('Jamón crudo','Prosciutto'),arugula:local('Rúcula','Arugula'),feta:local('Queso feta','Feta'),corn:local('Choclo asado','Roasted corn')},
  drink:{regular:local('Clásica','Regular'),large:local('Grande','Large')},ice:{yes:local('Con hielo','With ice'),no:local('Sin hielo','No ice')}
 };
 export const bundles = [

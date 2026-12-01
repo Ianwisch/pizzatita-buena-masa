@@ -54,3 +54,5 @@ The opening moves through dough, oven and table using native desktop scrolling. 
 ## Live demo
 
 [Open Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Temporary preview published December 1, 2026. Available while the host computer, server and tunnel remain active. The provider may rotate the address.
+
+The Pizza Lab uses a photographic base and 14 transparent WebP toppings. Pieces animate into place on selection. Reduced-motion mode displays them immediately.

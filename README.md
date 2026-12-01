@@ -56,3 +56,5 @@ La portada recorre masa, horno y mesa mediante scroll nativo en escritorio. Incl
 ## Ver la demo
 
 [Abrir Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Enlace temporal publicado el 1 de diciembre de 2026. Depende de que el servidor y el túnel de esta PC sigan activos y el proveedor puede rotar la dirección.
+
+El laboratorio de pizza usa una base fotográfica y 14 ingredientes recortados en WebP transparente. Las piezas se animan al seleccionar cada ingrediente. El modo de movimiento reducido las muestra de inmediato.

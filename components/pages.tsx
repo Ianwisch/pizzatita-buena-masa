@@ -2,6 +2,7 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import Link from 'next/link';
 import {motion} from 'framer-motion';
+import {PizzaPreview} from './pizza-preview';
 import {ArrowRight,Clock3,Flame,Gift,MapPin,Pizza,Plus,Salad,Sparkles,Star,Wine} from 'lucide-react';
 import {bundles,categories,options,promos,reviewSeed,reviewTags,stores,tags,local,type I18n,type Item} from '@/lib/catalog';
 import {unit,type Line} from '@/lib/commerce';
@@ -95,7 +96,6 @@ export function Menu(){
  <div className="wrap section menu-section"><div className="filters stack"><label>{t('Buscar en el menú','Search the menu')}<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('Ej. albahaca','e.g. basil')}/></label><div className="choices">{Object.entries(categories).map(([key,val])=>key==='lab'?<Link className="btn chip" href="/build-your-own" key={key}>{val[locale]}</Link>:<Button key={key} className="chip" aria-pressed={key===category} onClick={()=>setCategory(key)}>{val[locale]}</Button>)}</div><div className="choices">{Object.entries(tags).map(([key,val])=><Button key={key} className="chip tag" aria-pressed={filters.includes(key)} onClick={()=>setFilters(old=>old.includes(key)?old.filter(x=>x!==key):[...old,key])}>{val[locale]}</Button>)}</div></div>
  <div className="grid three">{filtered.map(item=><ItemCard key={item.id} item={item} customize={()=>setSelected(item)}/>)}</div>{!filtered.length&&<p>{t('No hay resultados para esta búsqueda.','No items match your search.')}</p>}{selected&&<ItemModal item={selected} close={()=>setSelected(null)}/>}</div></>;
 }
-const garnish:Record<string,string>={pepperoni:'🔴',bacon:'🥓',mushrooms:'🍄',basil:'🌿',jalapeno:'🌶️',onions:'🧅'};
 export function Lab(){
  const {t,locale,add,format,items}=useShop();
  const [line,set]=useState<Line>({id:'custom',quantity:1,size:'large',crust:'classic',sauce:'red',cheese:'mozzarella',toppings:[]});
@@ -105,9 +105,9 @@ export function Lab(){
  const selections=[['size',t('Tamaño','Size')],['crust',t('Masa','Crust')],['sauce',t('Salsa','Sauce')],['cheese',t('Queso','Cheese')]] as const;
  const cal=Math.round((550+(line.cheese==='none'?0:210)+(line.crust==='stuffed'?200:0)+toppings.length*45)*(line.size==='party'?1.65:line.size==='personal'?.55:1));
  return <><Intro badge={t('LABORATORIO DE PIZZA','PIZZA LAB')} title={t('Tu pizza, tus reglas.','Your pizza, your rules.')}>{t('Elegí cada ingrediente y poné nombre a tu creación.','Choose every ingredient and give your creation a name.')}</Intro><section className="wrap section split">
- <div className="lab-visual card"><div className={'pizza-model crust-'+line.crust}><div className={'sauce-'+line.sauce}/><div className={'cheese-'+line.cheese}/>{toppings.flatMap((key,j)=>[0,1,2,3].map(i=>{const angle=(j*61+i*89)*Math.PI/180;return <motion.span key={key+i} style={{left:50+Math.cos(angle)*(17+(j%3)*8)+'%',top:50+Math.sin(angle)*(17+(j%3)*8)+'%'}} initial={{opacity:0,scale:1.8,y:-22}} animate={{opacity:1,scale:1,y:0}} transition={{type:'spring',bounce:.52}}>{garnish[key]}</motion.span>;}))}</div><div className="meters">{metrics.map(([label,value])=><label key={label}>{label}<meter min={0} max={100} value={Number(value)}/></label>)}</div></div>
+ <div className="lab-visual card"><PizzaPreview line={line}/><div className="meters">{metrics.map(([label,value])=><label key={label}>{label}<meter min={0} max={100} value={Math.min(100,Number(value))}/></label>)}</div></div>
  <form className="stack card form" onSubmit={e=>{e.preventDefault();add({...line,name:edit.trim()||undefined});}}><div className="grid two">{selections.map(([key,label])=><Options key={key} label={label} entries={options[key]} value={line[key]??''} change={value=>set({...line,[key]:value})}/>)}</div>
- <fieldset><legend>{t('Carnes y vegetales','Meats & vegetables')}</legend><div className="choices">{Object.entries(options.topping).map(([key,name])=><Button type="button" key={key} className="chip" aria-pressed={toppings.includes(key as typeof toppings[number])} onClick={()=>{const k=key as typeof toppings[number];set({...line,toppings:toppings.includes(k)?toppings.filter(x=>x!==k):[...toppings,k]});}}>{name[locale]}</Button>)}</div></fieldset>
+ <fieldset><legend>{t('Ingredientes extra','Extra toppings')}</legend><div className="choices">{Object.entries(options.topping).map(([key,name])=><Button type="button" key={key} className="chip" aria-pressed={toppings.includes(key as typeof toppings[number])} onClick={()=>{const k=key as typeof toppings[number];set({...line,toppings:toppings.includes(k)?toppings.filter(x=>x!==k):[...toppings,k]});}}><img className="topping-thumb" src={"/lab/"+key+".webp"} width="28" height="28" alt=""/>{name[locale]}</Button>)}</div></fieldset>
  <label>{t('Nombre de tu pizza','Name your pizza')}<input value={edit} maxLength={48} onChange={e=>setEdit(e.target.value)} placeholder={t('La fugazza de mi vida','My masterpiece')}/></label><p>{cal} kcal · {t('estimación por pizza','estimate per pizza')}</p><Button>{t('Agregar al carrito','Add to bag')} · {format(unit(line,items)??0)}</Button></form>
  </section></>;
 }

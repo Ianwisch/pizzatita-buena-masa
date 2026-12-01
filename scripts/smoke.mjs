@@ -28,6 +28,12 @@ await call('/api/orders/PBM-NOTFOUND',undefined,404);
 const pickup=await call('/api/orders',{...sample,contact:{name:sample.contact.name,email:sample.contact.email},mode:'pickup',promo:'SODAGRATIS',lines:[{id:'duo',quantity:1,picks:['marga','knots','cola','water']}]},201);
 assert.equal(pickup.totals.gift,'orange');
 assert.equal(pickup.totals.delivery,0);
+const extraToppings = ['olives','tomatoes','peppers','pineapple','prosciutto','arugula','feta','corn'];
+const customized = await call('/api/orders', {
+ ...sample, promo:undefined,
+ lines:[{id:'custom',quantity:1,toppings:extraToppings}]
+},201);
+assert.equal(customized.totals.subtotal,1300+extraToppings.length*130);
 for(const kind of ['feedback','catering']){
  const {ticketId}=await call('/api/support/tickets',{kind,email:'qa@example.com',message:'Demo submission from the API smoke test.',orderId},201);
  assert.match(ticketId,/^TKT-[A-F0-9]{12}$/);
