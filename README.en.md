@@ -53,4 +53,4 @@ The opening moves through dough, oven and table using native desktop scrolling. 
 
 ## Live demo
 
-[Open Pizzatita Buena Masa](https://0f1c3d4e29c0b8.app.lhr.life). Temporary preview published December 1, 2026. Available while the host computer, server and tunnel remain active. The provider may rotate the address.
+[Open Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Temporary preview published December 1, 2026. Available while the host computer, server and tunnel remain active. The provider may rotate the address.
