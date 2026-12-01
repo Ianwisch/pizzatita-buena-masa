@@ -55,4 +55,4 @@ La portada recorre masa, horno y mesa mediante scroll nativo en escritorio. Incl
 
 ## Ver la demo
 
-[Abrir Pizzatita Buena Masa](https://84bfe9ff091382.app.lhr.life). Enlace temporal publicado el 1 de diciembre de 2026. Depende de que el servidor y el túnel de esta PC sigan activos y el proveedor puede rotar la dirección.
+[Abrir Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Enlace temporal publicado el 1 de diciembre de 2026. Depende de que el servidor y el túnel de esta PC sigan activos y el proveedor puede rotar la dirección.
