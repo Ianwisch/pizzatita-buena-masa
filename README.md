@@ -48,3 +48,7 @@ El horno, los tiempos de preparación, el chat, el pago y el seguimiento represe
 ## Verificación
 
 Ejecutá `npm run typecheck` y `npm run build`. Con el servidor local activo, `npm run test:api` comprueba rutas, precios, cupones, validación, seguimiento y moderación de reseñas. La demo usa SQLite local y mantiene la navegación y el carrito de invitado en el navegador.
+
+## Rediseño editorial
+
+La portada recorre masa, horno y mesa mediante scroll nativo en escritorio. Incluye historias de tres pizzas, fermentación, vista interactiva del laboratorio, locales con cobertura, reseñas navegables y catering. Las imágenes de la marca ficticia se generaron con IA. El modo de movimiento reducido muestra fotografías estáticas. Créditos y privacidad están en Nosotros.

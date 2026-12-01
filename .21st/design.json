@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "project": {
+    "name": "pizzatita-buena-masa",
+    "productType": "Bilingual sourdough pizzeria portfolio",
+    "stack": [
+      "nextjs",
+      "react",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/style.css",
+      "app/editorial.css"
+    ],
+    "components": [
+      "components/ui.tsx",
+      "components/context.tsx"
+    ],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "unknown",
+    "colors": {},
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "Preserve Pizzatita Buena Masa identity, warm cream, charcoal, crimson, mozzarella gold and basil green.",
+    "Editorial photographs lead the dough, fire and table sequence. Desktop scroll is native and reversible.",
+    "Mobile compositions flow without pinning. Reduced motion shows static aligned photography.",
+    "Reuse Button, Cta, cart, API and bilingual catalog. Generated food images illustrate a fictional brand."
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-01T04:30:18.097Z"
+}

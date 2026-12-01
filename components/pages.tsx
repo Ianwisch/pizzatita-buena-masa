@@ -1,18 +1,19 @@
 'use client';
-import {useEffect,useRef,useState,type FormEvent} from 'react';
+import {useEffect,useState,type FormEvent} from 'react';
 import Link from 'next/link';
-import {animate,motion,useInView,useMotionValue,useReducedMotion,useSpring} from 'framer-motion';
+import {motion} from 'framer-motion';
 import {ArrowRight,Clock3,Flame,Gift,MapPin,Pizza,Plus,Salad,Sparkles,Star,Wine} from 'lucide-react';
 import {bundles,categories,options,promos,reviewSeed,reviewTags,stores,tags,local,type I18n,type Item} from '@/lib/catalog';
 import {unit,type Line} from '@/lib/commerce';
 import {request,useShop} from './context';
 import {Button,Cta,Intro,Modal,Options,Reveal} from './ui';
+import {EditorialHero,PizzaStories,DoughStory,LabInterlude,Neighborhoods,CateringClose} from './editorial';
 
 function ItemCard({item,customize,featured=false}:{item:Item;customize:()=>void;featured?:boolean}){
  const {locale,t,format,add,items}=useShop();
  const Icon=item.category==='drink'?Wine:item.category==='pizza'?Pizza:Salad;
  return <motion.article className={'item card '+(featured?'featured':'')} whileHover={{y:-5,rotate:featured?-.6:0}}>
-  <button className={'item-art art-'+item.category+' art-'+item.id} onClick={customize} aria-label={item.name[locale]}>{item.id==='peppe'?<img src="/pizza.webp" alt=""/>:<Icon size={57} strokeWidth={1.25}/>}</button>
+  <button className={'item-art art-'+item.category+' art-'+item.id} onClick={customize} aria-label={item.name[locale]}>{['peppe','marga','trufa'].includes(item.id)?<img src={item.id==='peppe'?'/pizza.webp':'/editorial/'+item.id+'.webp'} alt="" width="900" height="600" loading="lazy"/>:<Icon size={57} strokeWidth={1.25}/>}</button>
   <div className="item-body"><div className="between"><h3><button className="bare" onClick={customize}>{item.name[locale]}</button></h3><b>{format(item.price)}</b></div>
    <p>{item.details[locale]}</p>
    <div className="between"><div className="pills">{item.tags.map(tag=><span key={tag}>{tags[tag as keyof typeof tags]?.[locale]}</span>)}</div>
@@ -30,18 +31,6 @@ function ItemModal({item,close}:{item:Item;close:()=>void}){
   <Button onClick={()=>{close();add(line);}}>{t('Agregar al carrito','Add to bag')} · {format(unit(line,items)??0)}</Button>
  </div></Modal>;
 }
-function FermentationHours({hours}:{hours:number}){
- const ref=useRef<HTMLElement>(null);
- const visible=useInView(ref,{once:true});
- const reduced=useReducedMotion();
- const [number,setNumber]=useState(hours);
- useEffect(()=>{
-  if(!visible||reduced)return;
-  const controls=animate(0,hours,{duration:.85,onUpdate:value=>setNumber(Math.round(value))});
-  return ()=>controls.stop();
- },[visible,reduced,hours]);
- return <strong ref={ref} aria-label={hours+' h'}>{number} h</strong>;
-}
 export function Home(){
  const {t,locale,items,apply,explain}=useShop();
  const [selected,setSelected]=useState<Item|null>(null);
@@ -51,7 +40,6 @@ export function Home(){
  const [rotation,setRotation]=useState(0);
  const [error,setError]=useState<unknown>(null);
  const [tick,setTick]=useState(0);
- const x=useSpring(useMotionValue(0)),y=useSpring(useMotionValue(0));
  useEffect(()=>{setPrize(sessionStorage.getItem('pbm.prize')??'');const timer=setInterval(()=>setTick(v=>v+1),5500);return()=>clearInterval(timer);},[]);
  async function spin(){
   if(prize||spinning)return;
@@ -63,20 +51,14 @@ export function Home(){
  const oven=['peppe','marga','trufa'];
  const fresh=items.find(item=>item.id===oven[tick%oven.length]);
  return <>
- <section className="hero" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set(((e.clientX-r.left)/r.width-.5)*21);y.set(((e.clientY-r.top)/r.height-.5)*21);}} onPointerLeave={()=>{x.set(0);y.set(0);}}>
-  <div className="wrap hero-grid">
-   <div className="hero-content"><div className="eyebrow hero-kicker"><Flame size={17}/>{t('MASA MADRE · HORNO DE LEÑA','SOURDOUGH · WOOD-FIRED')}</div><h1>{t('La buena masa','Good dough.')}<br/><em>{t('hace lío.','Good trouble.')}</em></h1><p>{t('72 horas de paciencia, un horno que ruge y pizzas para volver a pedir.','72 hours of patience, a roaring oven, and pizza worth ordering again.')}</p><div className="choices"><Cta href="/build-your-own">{t('Armá tu pizza','Build your pizza')} <ArrowRight size={17}/></Cta><Cta href="/menu" alt>{t('Ver el menú','Explore the menu')}</Cta></div></div>
-   <div className="hero-visual"><motion.div className="hero-pizza" style={{x,y}}><img src="/pizza.webp" alt={t('Pizza de pepperoni y albahaca al horno de leña','Wood-fired pepperoni and basil pizza')}/></motion.div>
-   <motion.span className="float tomato" style={{x,y}}/><motion.span className="float basil" style={{x,y}}/><motion.span className="float flour" style={{x,y}}/><motion.span className="float pepperoni" style={{x,y}}/>
-   <Button className="hero-wheel" onClick={()=>setWheel(true)}><Gift size={20}/>{t('Girás y ganás','Spin to win')}</Button></div>
-  </div>
- </section>
+ <EditorialHero onSpin={()=>setWheel(true)}/>
  <section className="oven"><div className="wrap oven-grid"><div><Flame/><span>{t('Horno de leña','Wood-fired oven')}</span><strong>{900+(tick%3)*4}°F / {Math.round((868+(tick%3)*4)*5/9)}°C</strong></div><div><Clock3/><span>{t('Preparación estimada','Estimated prep')}</span><strong>{22+tick%4}–{30+tick%4} min</strong></div><div><Pizza/><span>{t('Recién horneada','Fresh from the oven')}</span><motion.strong key={fresh?.id} initial={{opacity:0}} animate={{opacity:1}}>{fresh?.name[locale]}</motion.strong></div><small>{t('Estado simulado','Simulated status')}</small></div></section>
- <section className="wrap section"><Reveal className="between section-head"><div><span className="eyebrow">{t('DEL HORNO A TU MESA','FROM OUR OVEN TO YOUR TABLE')}</span><h2>{t('Las más pedidas','House favorites')}</h2></div><Link href="/menu">{t('Todo el menú','Full menu')} <ArrowRight size={17}/></Link></Reveal>
-  <div className="carousel" tabIndex={0} aria-label={t('Pizzas destacadas','Featured pizzas')}>{['peppe','marga','trufa','huerta'].map(id=>items.find(item=>item.id===id)).filter((item):item is Item=>Boolean(item)).map(item=><ItemCard key={item.id} item={item} featured customize={()=>setSelected(item)}/>)}</div>
- </section>
- <section className="craft section"><div className="wrap"><Reveal><span className="eyebrow">{t('EL SECRETO ESTÁ EN LA MASA','IT STARTS WITH THE DOUGH')}</span><h2>{t('72 horas valen la espera.','72 hours worth waiting for.')}</h2></Reveal><div className="grid three">{[[0,t('Masa viva','Living dough'),t('Alimentamos la masa madre y mezclamos en tandas chicas.','We feed our starter and mix each dough in small batches.')],[24,t('Fermentación lenta','Slow fermentation'),t('Dejamos que el frío desarrolle sabor y una miga ligera.','Cool temperatures build flavor and an airy crumb.')],[72,t('Directo al fuego','Straight to the fire'),t('Estiramos a mano y horneamos sobre piedra caliente.','We stretch by hand and bake directly on hot stone.')]].map(([n,title,detail])=><Reveal className="craft-step" key={n}><FermentationHours hours={Number(n)}/><h3>{title}</h3><p>{detail}</p></Reveal>)}</div></div></section>
+ <PizzaStories customize={setSelected}/>
+ <DoughStory/>
+ <LabInterlude/>
+ <Neighborhoods/>
  <Reviews/>
+ <CateringClose/>
  {selected&&<ItemModal item={selected} close={()=>setSelected(null)}/>}
  {wheel&&<Modal title={t('Ruleta Pizzatita','Pizzatita prize wheel')} close={()=>setWheel(false)}><div className="wheel-wrap"><span aria-hidden>▼</span><motion.div className="wheel" animate={{rotate:rotation}} transition={{duration:1.3,ease:[.16,1,.3,1]}}><b>15%</b><b>🥤</b><b>🧄</b></motion.div></div><p>{t('Un giro por sesión. Tu premio se aplica al carrito.','One spin per session. Your prize is applied to your bag.')}</p>{prize?<p role="status"><strong>{prize}</strong></p>:<Button disabled={spinning} onClick={spin}>{t('Girar','Spin')}</Button>}{error!=null&&<p role="alert">{explain(error)}</p>}</Modal>}
  </>;
@@ -86,14 +68,18 @@ function Reviews(){
  const [records,setRecords]=useState<(typeof reviewSeed[number]&{verified?:boolean})[]>([]);
  const [filter,setFilter]=useState('');
  const [form,setForm]=useState(false);
+ const [reviewIndex,setReviewIndex]=useState(0);
  const [status,setStatus]=useState('');
  useEffect(()=>{request<{reviews:typeof records}>('/api/reviews').then(v=>setRecords(v.reviews)).catch(()=>{});},[]);
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();const data=new FormData(e.currentTarget);
   try{await request('/api/reviews',{author:data.get('author'),body:data.get('body'),tag:data.get('tag'),rating:Number(data.get('rating'))});setForm(false);setStatus(t('Reseña enviada a moderación.','Review submitted for moderation.'));}catch(err){setStatus(explain(err));}
  }
- return <section className="wrap section"><Reveal><span className="eyebrow">{t('DE LA COMUNIDAD','FROM THE COMMUNITY')}</span><h2>{t('Buenas migas','Good company')}</h2></Reveal><div className="choices"><Button className="chip" aria-pressed={!filter} onClick={()=>setFilter('')}>{t('Todas','All')}</Button>{Object.entries(reviewTags).map(([key,val])=><Button key={key} className="chip" aria-pressed={filter===key} onClick={()=>setFilter(key)}>{val[locale]}</Button>)}</div>
- <div className="masonry">{records.filter(r=>!filter||r.tag===filter).map(r=><article key={r.id} className="card review"><div className="stars">{Array.from({length:r.rating},(_,i)=><Star key={i} size={16} fill="currentColor"/>)}</div><p>“{r.body[locale]}”</p><b>{r.author}</b>{r.verified&&<small>{t('Reseña verificada de demostración','Verified demo review')}</small>}</article>)}</div>
+ const filteredReviews=records.filter(r=>!filter||r.tag===filter);
+ const currentReview=filteredReviews.length?reviewIndex%filteredReviews.length:0;
+ return <section className="wrap section editorial-reviews"><Reveal><span className="eyebrow">{t('DE LA COMUNIDAD','FROM THE COMMUNITY')}</span><h2>{t('Buenas migas','Good company')}</h2></Reveal><div className="choices"><Button className="chip" aria-pressed={!filter} onClick={()=>setFilter('')}>{t('Todas','All')}</Button>{Object.entries(reviewTags).map(([key,val])=><Button key={key} className="chip" aria-pressed={filter===key} onClick={()=>setFilter(key)}>{val[locale]}</Button>)}</div>
+ <div className="masonry">{filteredReviews.slice(currentReview,currentReview+1).map(r=><article key={r.id} className="card review"><div className="stars">{Array.from({length:r.rating},(_,i)=><Star key={i} size={16} fill="currentColor"/>)}</div><p>“{r.body[locale]}”</p><b>{r.author}</b>{r.verified&&<small>{t('Reseña verificada de demostración','Verified demo review')}</small>}</article>)}</div>
+ <div className="review-navigation"><Button className="chip" disabled={filteredReviews.length<2} onClick={()=>setReviewIndex((currentReview+filteredReviews.length-1)%filteredReviews.length)}>{t('Anterior','Previous')}</Button><span>{filteredReviews.length?currentReview+1:0} / {filteredReviews.length}</span><Button className="chip" disabled={filteredReviews.length<2} onClick={()=>setReviewIndex(currentReview+1)}>{t('Siguiente','Next')}</Button></div>
  <Button className="secondary" onClick={()=>{setForm(true);setStatus('');}}>{t('Escribir reseña','Write a review')}</Button><p role="status">{status}</p>
  {form&&<Modal title={t('Tu reseña','Your review')} close={()=>setForm(false)}><form className="stack" onSubmit={send}><label>{t('Nombre','Name')}<input name="author" required minLength={2} maxLength={60}/></label><label>{t('Tema','Topic')}<select name="tag">{Object.entries(reviewTags).map(([key,value])=><option key={key} value={key}>{value[locale]}</option>)}</select></label><label>{t('Estrellas','Stars')}<select name="rating" defaultValue="5">{[5,4,3,2,1].map(n=><option key={n}>{n}</option>)}</select></label><label>{t('Reseña','Review')}<textarea name="body" required minLength={12} maxLength={800}/></label><Button>{t('Enviar','Submit')}</Button><p role="status">{status}</p></form></Modal>}
  </section>;
@@ -153,6 +139,6 @@ export function About(){
  return <><Intro badge={t('NUESTRA HISTORIA','OUR STORY')} title={t('Todo empieza con buena masa.','It starts with good dough.')}>{t('Pizzatita imaginó una pizzería de barrio donde el horno marca el ritmo y siempre hay lugar para una porción más.','Pizzatita imagines a neighborhood pizzeria where the oven sets the pace and there’s always room for one more slice.')}</Intro>
  <section className="wrap section split"><div className="card form stack"><h2>{t('El origen de cada porción','Where each slice starts')}</h2><div className="choices">{sourcing.map((item,i)=><Button className="chip" key={i} aria-pressed={i===active} onClick={()=>setActive(i)}>{item.name[locale]}</Button>)}</div><p>{sourcing[active].text[locale]}</p></div>
  <div className="card form stack"><h2>{t('¿Llegamos a tu barrio?','Do we deliver to you?')}</h2><Options label={t('Local','Location')} entries={Object.fromEntries(stores.map(s=>[s.id,s.name])) as Record<string,I18n>} value={branch} change={setBranch}/><label>{t('Código postal','ZIP code')}<input inputMode="numeric" maxLength={5} value={zip} onChange={e=>setZip(e.target.value.replace(/\D/g,''))}/></label>{zip.length===5&&<p role="status">{store.zips.includes(zip)?t('Sí, te llevamos la pizza.','Yes, we deliver to you.'):t('Ese código queda fuera de la zona de este local.','That ZIP is outside this location’s zone.')}</p>}</div></section>
- <section className="wrap section"><h2>{t('Nuestros locales de demostración','Our demo locations')}</h2><div className="grid three">{stores.map(s=><article className="card form stack" key={s.id}><MapPin/><h3>{s.name[locale]}</h3><p>{s.address}</p><p>{t('Todos los días','Daily')} · 12:00–22:00 ET</p>{hour!==null&&<strong>{hour>=12&&hour<22?t('Abierto ahora','Open now'):t('Cerrado ahora','Closed now')}</strong>}<Button className="secondary" aria-pressed={branch===s.id} onClick={()=>{setBranch(s.id);document.querySelector<HTMLInputElement>('.section.split input')?.focus();}}>{t('Consultar cobertura','Check delivery')}</Button></article>)}</div></section></>;
+ <section className="wrap section"><h2>{t('Nuestros locales de demostración','Our demo locations')}</h2><div className="grid three">{stores.map(s=><article className="card form stack" key={s.id}><MapPin/><h3>{s.name[locale]}</h3><p>{s.address}</p><p>{t('Todos los días','Daily')} · 12:00–22:00 ET</p>{hour!==null&&<strong>{hour>=12&&hour<22?t('Abierto ahora','Open now'):t('Cerrado ahora','Closed now')}</strong>}<Button className="secondary" aria-pressed={branch===s.id} onClick={()=>{setBranch(s.id);document.querySelector<HTMLInputElement>('.section.split input')?.focus();}}>{t('Consultar cobertura','Check delivery')}</Button></article>)}</div></section><section id="credits" className="wrap section credits-block"><h2>{t("Fotografías y privacidad","Photography & privacy")}</h2><p>{t("Las imágenes fueron creadas con IA para esta pizzería ficticia de portfolio. Los locales y las reseñas son ejemplos de demostración.","Images were created with AI for this fictional portfolio pizzeria. Locations and reviews are demo examples.")}</p><p>{t("El navegador guarda idioma y carrito. Al enviar un pedido o una consulta, los datos se almacenan en la base de la demo. Usá datos ficticios al probar los formularios. El pago es simulado.","Your browser stores language and cart preferences. Order and inquiry submissions are saved in the demo database. Use fictional details when testing forms. Payment is simulated.")}</p></section></>;
 }
 

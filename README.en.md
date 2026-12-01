@@ -46,3 +46,7 @@ Oven telemetry, prep times, chat, payment and fulfillment are simulated. Seeded 
 ## Verification
 
 Run `npm run typecheck` and `npm run build`. With the local server running, `npm run test:api` checks routes, pricing, coupons, validation, tracking and review moderation. The demo uses local SQLite and saves language preferences and the guest bag in the browser.
+
+## Editorial redesign
+
+The opening moves through dough, oven and table using native desktop scrolling. Pizza stories, fermentation, an interactive lab preview, location coverage, review navigation and catering connect to the existing store. AI-generated photographs illustrate this fictional brand. Reduced motion uses static imagery. Photography and privacy details are on Our Story.
