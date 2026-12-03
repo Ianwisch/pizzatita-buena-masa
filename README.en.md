@@ -1,5 +1,7 @@
 # Pizzatita Buena Masa
 
+**[Live demo · Pizzatita Buena Masa](https://pizzatita-buena-masa-demo.fairyblueberry8.chatgpt.site/)**
+
 [Español](README.md) · [Progress](CHECKLIST.md)
 
 A bilingual online store for a fictional wood-fired sourdough pizzeria. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
