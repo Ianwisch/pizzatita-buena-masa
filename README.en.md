@@ -2,6 +2,8 @@
 
 **[Live demo · Pizzatita Buena Masa](https://pizzatita-buena-masa-demo.fairyblueberry8.chatgpt.site/)**
 
+The public demo includes photos for all 28 menu items, filters, and a pizza builder with 14 animated toppings. You can complete a simulated order and track it in the same browser session.
+
 [Español](README.md) · [Progress](CHECKLIST.md)
 
 A bilingual online store for a fictional wood-fired sourdough pizzeria. The demo covers the restaurant storefront, menu, pizza builder, bundles, checkout, order tracking, catering and customer support.
@@ -58,3 +60,5 @@ The opening moves through dough, oven and table using native desktop scrolling. 
 [Open Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Temporary preview published December 1, 2026. Available while the host computer, server and tunnel remain active. The provider may rotate the address.
 
 The Pizza Lab uses a photographic base and 14 transparent WebP toppings. Pieces animate into place on selection. Reduced-motion mode displays them immediately.
+
+Menu photos are AI-generated illustrations of dishes for this fictional pizzeria. Product details reuse the catalog photo. You can clear menu filters or reset the pizza builder.

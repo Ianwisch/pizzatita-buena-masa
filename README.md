@@ -2,7 +2,7 @@
 
 **[Demo pública · Pizzatita Buena Masa](https://pizzatita-buena-masa-demo.fairyblueberry8.chatgpt.site/)**
 
-Abrí la demo desde el navegador.
+La demo pública incluye los 28 productos fotografiados, filtros y un laboratorio con 14 ingredientes animados. Podés armar una pizza y completar un pedido de prueba. El seguimiento queda en la sesión del navegador y los pagos son simulados.
 
 [English](README.en.md) · [Seguimiento](CHECKLIST.md)
 
@@ -57,8 +57,8 @@ Ejecutá `npm run typecheck` y `npm run build`. Con el servidor local activo, `n
 
 La portada recorre masa, horno y mesa mediante scroll nativo en escritorio. Incluye historias de tres pizzas, fermentación, vista interactiva del laboratorio, locales con cobertura, reseñas navegables y catering. Las imágenes de la marca ficticia se generaron con IA. El modo de movimiento reducido muestra fotografías estáticas. Créditos y privacidad están en Nosotros.
 
-## Ver la demo
-
-[Abrir Pizzatita Buena Masa](https://bulk-bali-favorite-regardless.trycloudflare.com). Enlace temporal publicado el 1 de diciembre de 2026. Depende de que el servidor y el túnel de esta PC sigan activos y el proveedor puede rotar la dirección.
+## Fotografías y laboratorio
 
 El laboratorio de pizza usa una base fotográfica y 14 ingredientes recortados en WebP transparente. Las piezas se animan al seleccionar cada ingrediente. El modo de movimiento reducido las muestra de inmediato.
+
+Las fotos del catálogo son recreaciones generadas con IA para esta pizzería ficticia. Los productos muestran su foto también en la ficha. El menú permite limpiar los filtros y el laboratorio permite reiniciar la pizza.
