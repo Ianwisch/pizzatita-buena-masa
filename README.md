@@ -1,5 +1,9 @@
 # Pizzatita Buena Masa
 
+**[Demo pública · Pizzatita Buena Masa](https://pizzatita-buena-masa-demo.fairyblueberry8.chatgpt.site/)**
+
+Abrí la demo desde el navegador.
+
 [English](README.en.md) · [Seguimiento](CHECKLIST.md)
 
 Pizzería ficticia de masa madre y horno de leña. Tienda gastronómica bilingüe que muestra el recorrido desde el catálogo hasta la entrega.
